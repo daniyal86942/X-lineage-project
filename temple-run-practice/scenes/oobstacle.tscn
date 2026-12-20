@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://df42if284thgy"]
+
+[ext_resource type="PackedScene" uid="uid://dv8eaehs2lfw6" path="res://assets/o.glb" id="1_xxijc"]
+[ext_resource type="PackedScene" uid="uid://spxs0ph16p3w" path="res://scenes/death.tscn" id="2_tw1qn"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8kxen"]
+size = Vector3(3.1620483, 1.0272217, 0.44378662)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6f03u"]
+size = Vector3(0.85058594, 0.37158203, 0.62854004)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sexg7"]
+size = Vector3(3.3391724, 1.1750488, 0.5119629)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_02mev"]
+size = Vector3(0.82507324, 0.26171875, 0.3684082)
+
+[node name="obstacle" type="StaticBody3D" unique_id=325520737]
+transform = Transform3D(-0.007408907, 0, 1.0026726, 0, 1.1701286, 0, -1.5679231, 0, -0.0047379285, 0, 0, 0)
+
+[node name="o" parent="." unique_id=700956165 instance=ExtResource("1_xxijc")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1613676738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05557251, 0.01361084, -0.009124756)
+shape = SubResource("BoxShape3D_8kxen")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=895025570]
+transform = Transform3D(1, 0, -1.2572855e-08, 0, 1, 0, 1.2572855e-08, 0, 1, -1.0261694, 0.7348845, 0.013153091)
+shape = SubResource("BoxShape3D_6f03u")
+
+[node name="death" parent="." unique_id=1269024206 instance=ExtResource("2_tw1qn")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="death" unique_id=2059593641]
+transform = Transform3D(0.99997604, 0, 4.656613e-10, 0, 0.99995595, 0, 1.7229468e-08, 0, 0.99999964, 0.056851987, -0.0015865469, -0.005493163)
+shape = SubResource("BoxShape3D_sexg7")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="death" unique_id=897982742]
+transform = Transform3D(0.9999891, 0, 4.656613e-10, 0, 0.9999801, 0, -4.656613e-10, 0, 0.99999964, -0.9778801, 0.7363395, 0.017674899)
+shape = SubResource("BoxShape3D_02mev")

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://q1bm6g8n6r4r"]
+
+[ext_resource type="PackedScene" uid="uid://spxs0ph16p3w" path="res://scenes/death.tscn" id="2_m1ylb"]
+[ext_resource type="PackedScene" uid="uid://dtxahngryy186" path="res://assets/cotn.glb" id="2_plhqa"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jcrnx"]
+size = Vector3(3.6820679, 2.666504, 4.8704224)
+
+[node name="cornerplatform" type="Node3D" unique_id=1620627204]
+transform = Transform3D(0.78362757, 0, 0, 0, 0.8821439, 0, 0, 0, 0.514989, 0.054951195, 0, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=653291155]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1613577564]
+transform = Transform3D(1.0000352, 0, 0, 0, 1.0000004, 0, 0, 0, 1, -0.020847743, 1.3600825, -0.0630188)
+shape = SubResource("BoxShape3D_jcrnx")
+
+[node name="death" parent="." unique_id=1269024206 instance=ExtResource("2_m1ylb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2306874, 2.315053, -0.017730713)
+
+[node name="cotn" parent="." unique_id=1172480839 instance=ExtResource("2_plhqa")]
+transform = Transform3D(0.73883575, 0, 0, 0, 0.44012332, 0, 0, 0, 1, 6.066849, 0, 7.3052835)

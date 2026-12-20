@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://3ka76woaoiqe"]
+
+[ext_resource type="PackedScene" uid="uid://dv3jpr47pf3hx" path="res://assets/wooden platform.glb" id="1_mfwvc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tb1ay"]
+size = Vector3(4.8739014, 0.11303711, 3.3540344)
+
+[node name="w p" type="StaticBody3D" unique_id=1810140345]
+
+[node name="wooden platform" parent="." unique_id=466795693 instance=ExtResource("1_mfwvc")]
+transform = Transform3D(0.4555341, 0, 0, 0, 0.4555341, 0, 0, 0, 0.4555341, -0.030992746, -1.1920929e-07, -0.04347825)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=44230317]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.031311035, 0.006225586, -0.037765503)
+shape = SubResource("BoxShape3D_tb1ay")

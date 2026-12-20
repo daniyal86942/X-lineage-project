@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://xpfw13ty3sid"]
+
+[ext_resource type="PackedScene" uid="uid://oltnt7khamfj" path="res://assets/treee.glb" id="1_h7734"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jcrnx"]
+size = Vector3(2.5666735, 20.930664, 7.4662476)
+
+[node name="StaticBody3D" type="StaticBody3D" unique_id=2100647173]
+transform = Transform3D(1.145, 0, 0, 0, 1, 0, 0, 0, 1.145, 0, -1.4547453, 0)
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=343784880]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6630907, 17.773487, 0.13927078)
+shape = SubResource("BoxShape3D_jcrnx")
+
+[node name="treee" parent="." unique_id=1839358843 instance=ExtResource("1_h7734")]
+transform = Transform3D(0.86211675, 0, -0.13970225, 0, 1, 0, 0.13970225, 0, 0.86211675, -0.12815218, 0.33914042, 0.14974254)
