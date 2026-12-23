@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://na3657i45k18"]
+
+[ext_resource type="Script" uid="uid://b556etafyfd7u" path="res://scripts/coin.gd" id="1_i64fm"]
+[ext_resource type="PackedScene" uid="uid://s0vhcc0lycrr" path="res://assets/coin of temple run.glb" id="1_rwqht"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_jcrnx"]
+
+[node name="Area3D" type="Area3D" unique_id=891925292]
+script = ExtResource("1_i64fm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=528135447]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.030992746, -1.1920929e-07, -0.04347825)
+shape = SubResource("SphereShape3D_jcrnx")
+
+[node name="coin of temple run" parent="." unique_id=1248247075 instance=ExtResource("1_rwqht")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.030992746, -1.1920929e-07, -0.04347825)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

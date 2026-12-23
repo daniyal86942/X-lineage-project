@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://xpfw13ty3sid"]
+
+[ext_resource type="PackedScene" uid="uid://bfkqcpcf0p683" path="res://assets/good crouch obstacle.glb" id="2_himq1"]
+[ext_resource type="PackedScene" uid="uid://spxs0ph16p3w" path="res://scenes/death.tscn" id="2_x3q0c"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6f03u"]
+size = Vector3(3.5075684, 20.263, 8.558716)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2m0cx"]
+size = Vector3(3.9550781, 19.575134, 7.428772)
+
+[node name="StaticBody3D" type="StaticBody3D" unique_id=2100647173]
+transform = Transform3D(1.145, 0, 0, 0, 1, 0, 0, 0, 1.145, 0, -1.4547453, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=935976334]
+transform = Transform3D(0.8733632, 0, 4.0343758e-07, 0, 1, 0, -4.0343758e-07, 0, 0.8733632, -0.7758705, 17.850727, 0.018687816)
+shape = SubResource("BoxShape3D_6f03u")
+
+[node name="death" parent="." unique_id=1269024206 instance=ExtResource("2_x3q0c")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="death" unique_id=386093813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33105487, 17.495934, 0.04257198)
+shape = SubResource("BoxShape3D_2m0cx")
+
+[node name="good crouch obstacle" parent="." unique_id=1307557566 instance=ExtResource("2_himq1")]
+transform = Transform3D(0.8733625, 0, 0, 0, 1, 0, 0, 0, 0.8733625, 0.7976117, 0.8421612, -0.3107821)
