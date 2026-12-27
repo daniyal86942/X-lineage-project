@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://1xh5nam4kpmn"]
+
+[ext_resource type="PackedScene" uid="uid://ba8aath51aw57" path="res://assets/straight platform.glb" id="1_cgfob"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tb1ay"]
+size = Vector3(11.504175, 6.2952614, 5.1134567)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sexg7"]
+size = Vector3(5.7041016, 4.3758545, 0.17614746)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_02mev"]
+size = Vector3(5.6882324, 4.359497, 0.18902588)
+
+[node name="StaticBody3D" type="StaticBody3D" unique_id=1855183560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.268, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1026670498]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.037587643, 1.5347738, -0.007078171)
+shape = SubResource("BoxShape3D_tb1ay")
+
+[node name="straight platform" parent="." unique_id=1207291702 instance=ExtResource("1_cgfob")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.029266715, -1.1920929e-07, -0.014041901)
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=918706693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.029785156, 5.2670918, 1.1663208)
+shape = SubResource("BoxShape3D_sexg7")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="." unique_id=1762422208]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.021362305, 5.2748914, -1.1711121)
+shape = SubResource("BoxShape3D_02mev")

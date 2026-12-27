@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dxfivfb80rj67"]
+
+[ext_resource type="Script" uid="uid://cvnd13yrr4nor" path="res://scripts/music_manager.gd" id="1_yodp2"]
+[ext_resource type="AudioStream" uid="uid://bcqrmwivn1ks5" path="res://music/os_music-energetic-jungle-percussion-beat-royalty-free-music-530862.mp3" id="2_xcw26"]
+[ext_resource type="AudioStream" uid="uid://58qqrnfpn2qm" path="res://music/williamhector-cinematic-action-jungle-drums-loop-125bpm-345139.mp3" id="2_yodp2"]
+[ext_resource type="AudioStream" uid="uid://cskmy46vh2gya" path="res://music/vasilyatsevich-jungle-tribe-action-tribal-drums-192142.mp3" id="3_jbem4"]
+
+[node name="music manager" type="Node" unique_id=1982217047]
+script = ExtResource("1_yodp2")
+
+[node name="Music1" type="AudioStreamPlayer" parent="." unique_id=1709756528]
+stream = ExtResource("2_yodp2")
+
+[node name="Music2" type="AudioStreamPlayer" parent="." unique_id=828587]
+stream = ExtResource("3_jbem4")
+
+[node name="Music3" type="AudioStreamPlayer" parent="." unique_id=1110312580]
+stream = ExtResource("2_xcw26")

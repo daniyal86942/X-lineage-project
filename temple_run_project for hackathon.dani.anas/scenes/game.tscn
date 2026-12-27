@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://du7dhhdsrlw5r"]
+
+[ext_resource type="Texture2D" uid="uid://cnsyvsu8c5k8m" path="res://assets/textures/Emerald Moon Over Jungle Ruins.png" id="1_kvpfn"]
+[ext_resource type="PackedScene" uid="uid://c0gmwn8imukmq" path="res://scenes/player.tscn" id="2_lnu2h"]
+[ext_resource type="Script" uid="uid://tql0svqcg7hj" path="res://scripts/platformspawner.gd" id="3_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://1xh5nam4kpmn" path="res://scenes/s p.tscn" id="4_kvuet"]
+[ext_resource type="Script" uid="uid://bkpvhewa3swwk" path="res://scripts/obstaclespawner.gd" id="4_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://df42if284thgy" path="res://scenes/jump obstacle.tscn" id="5_iywne"]
+[ext_resource type="PackedScene" uid="uid://b42171sfpdhis" path="res://scenes/corner_platform_left.tscn" id="5_kvuet"]
+[ext_resource type="PackedScene" uid="uid://cfbd3v1q3kee6" path="res://scenes/corner_platform_right.tscn" id="6_trtic"]
+[ext_resource type="PackedScene" uid="uid://xpfw13ty3sid" path="res://scenes/crouch obstacle.tscn" id="7_u5sy4"]
+[ext_resource type="Script" uid="uid://dweh35g2yunfy" path="res://scripts/coinspawner.gd" id="8_0tnpc"]
+[ext_resource type="Script" uid="uid://b6awno4wq5tah" path="res://scripts/hud.gd" id="8_gee14"]
+[ext_resource type="PackedScene" uid="uid://na3657i45k18" path="res://scenes/coin.tscn" id="9_vtaks"]
+[ext_resource type="PackedScene" uid="uid://dxfivfb80rj67" path="res://scenes/music_manager.tscn" id="13_kvuet"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_fbcuw"]
+panorama = ExtResource("1_kvpfn")
+
+[sub_resource type="Sky" id="Sky_jcrnx"]
+sky_material = SubResource("PanoramaSkyMaterial_fbcuw")
+
+[sub_resource type="Environment" id="Environment_02mev"]
+background_mode = 2
+sky = SubResource("Sky_jcrnx")
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0222
+volumetric_fog_length = 0.01
+
+[node name="game" type="Node3D" unique_id=1120887647]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1534367534]
+environment = SubResource("Environment_02mev")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=734379635]
+transform = Transform3D(-0.7753251, 0.5469491, -0.31578118, 2.7805946e-08, 0.49999994, 0.86602545, 0.63156235, 0.6714513, -0.38766253, 0, 7.230298, 0)
+light_color = Color(0.36604652, 0.6345649, 0.4564696, 1)
+light_energy = 0.3
+shadow_enabled = true
+
+[node name="player" parent="." unique_id=1671109017 node_paths=PackedStringArray("platform_spawner") instance=ExtResource("2_lnu2h")]
+transform = Transform3D(0.0034175515, 0, 0.48196253, 0, 0.4819746, 0, -0.48196253, 0, 0.0034175515, 1.9559505, 4.497985, 0.030646503)
+platform_spawner = NodePath("../platformspawner")
+
+[node name="platformspawner" type="Node3D" parent="." unique_id=1618496595 node_paths=PackedStringArray("player")]
+script = ExtResource("3_lnu2h")
+platform_scene = ExtResource("4_kvuet")
+corner_platform_left = ExtResource("5_kvuet")
+corner_platform_right = ExtResource("6_trtic")
+player = NodePath("../player")
+
+[node name="obstaclespawner" type="Node3D" parent="." unique_id=405431994 node_paths=PackedStringArray("player", "platform_spawner")]
+transform = Transform3D(0.0034175515, 0, 0.48196253, 0, 0.4819746, 0, -0.48196253, 0, 0.0034175515, 1.9559505, 1.8304518, 0.030646503)
+script = ExtResource("4_lbhrr")
+normal_obstacle_scene = ExtResource("5_iywne")
+crouch_obstacle_scene = ExtResource("7_u5sy4")
+player = NodePath("../player")
+platform_spawner = NodePath("../platformspawner")
+
+[node name="coinspawner" type="Node3D" parent="." unique_id=2093833196 node_paths=PackedStringArray("platform_spawner", "obstacle_spawner")]
+script = ExtResource("8_0tnpc")
+coin_scene = ExtResource("9_vtaks")
+platform_spawner = NodePath("../platformspawner")
+obstacle_spawner = NodePath("../obstaclespawner")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=249197598 node_paths=PackedStringArray("player", "coinlabel")]
+script = ExtResource("8_gee14")
+player = NodePath("../player")
+coinlabel = NodePath("coinlabel")
+
+[node name="distancelabel" type="Label" parent="HUD" unique_id=116062926]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="scorelabel" type="Label" parent="HUD" unique_id=260940626]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="coinlabel" type="Label" parent="HUD" unique_id=1154575253]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="music manager" parent="." unique_id=1982217047 instance=ExtResource("13_kvuet")]
