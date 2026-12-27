@@ -13,7 +13,7 @@ extends Node3D
 # CORNER ADJUSTMENTS
 @export var left_corner_rotation_adjustment: float = 90.0
 @export var right_corner_rotation_adjustment: float = 0.0
-@export var left_corner_height: float = 1.85
+@export var left_corner_height: float = 1.87
 @export var right_corner_height: float = 1.62
 
 # Pulls pieces together to hide small gaps.
