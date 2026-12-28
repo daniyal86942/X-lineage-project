@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://c0gmwn8imukmq"]
+
+[ext_resource type="Script" uid="uid://pov8cfyjs0ut" path="res://scripts/player.gd" id="1_4flbx"]
+[ext_resource type="PackedScene" uid="uid://bvfbude4didvs" path="res://assets/temple run player.glb" id="2_g2els"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6f03u"]
+radius = 0.24365234
+height = 3.0490723
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=1671109017 node_paths=PackedStringArray("player_camera", "player_collision")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
+script = ExtResource("1_4flbx")
+player_camera = NodePath("Camera3D")
+player_collision = NodePath("CollisionShape3D")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1110071765]
+transform = Transform3D(-0.9999559, -0.0060612983, -0.007177585, -0.006139488, 0.99992156, 0.01092218, 0.0071108188, 0.010965765, -0.9999146, 1.2425858e-07, 2.5471652, -0.13505554)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=809881585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0005607605, 1.3248615, -0.40809292)
+shape = SubResource("CapsuleShape3D_6f03u")
+
+[node name="temple run player" parent="." unique_id=1219621224 instance=ExtResource("2_g2els")]
+transform = Transform3D(0.1706208, 0, 1.6271665e-07, 0, 0.1706208, 0, -1.6271665e-07, 0, 0.1706208, -0.01662984, 0.061666608, -0.2837324)

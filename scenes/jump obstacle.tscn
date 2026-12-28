@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://df42if284thgy"]
+
+[ext_resource type="PackedScene" uid="uid://c82iq1wde2psk" path="res://assets/good jump obstacle.glb" id="1_1khkn"]
+[ext_resource type="PackedScene" uid="uid://spxs0ph16p3w" path="res://scenes/death.tscn" id="2_tw1qn"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tb1ay"]
+size = Vector3(0.66381836, 1.6976013, 6.5307617)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2m0cx"]
+size = Vector3(4.297241, 1.7656555, 0.64697266)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6f03u"]
+size = Vector3(4.5885925, 1.7656784, 0.5151367)
+
+[node name="obstacle" type="StaticBody3D" unique_id=325520737]
+transform = Transform3D(-0.007408907, 0, 1.0026726, 0, 1.1701286, 0, -1.5679231, 0, -0.0047379285, 0, -1.5378418, 4.536804)
+
+[node name="good jump obstacle" parent="." unique_id=188460799 instance=ExtResource("1_1khkn")]
+transform = Transform3D(-0.0030136625, 0, -0.6377718, 0, 0.8546062, 0, 0.99731195, 0, -0.0047126, 0.115735054, -3.590477, -1.1215158)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1581063910]
+transform = Transform3D(-0.003013662, 0, -0.63777167, 0, 0.8546059, 0, 0.99731183, 0, -0.0047126, 0.053605318, 2.1757104, -1.1217874)
+shape = SubResource("BoxShape3D_tb1ay")
+
+[node name="death" parent="." unique_id=1269024206 instance=ExtResource("2_tw1qn")]
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="death" unique_id=661627562]
+transform = Transform3D(0.99995947, 0, 4.656613e-10, 0, 0.9999252, 0, 3.1664968e-08, 0, 0.99999964, 0.20620847, 2.102622, -1.5343573)
+shape = SubResource("BoxShape3D_2m0cx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="death" unique_id=1211029488]
+transform = Transform3D(0.9999706, 0, 4.656613e-10, 0, 0.99994606, 0, 1.44355e-08, 0, 0.99999964, 0.048100233, 2.1025805, -0.8276015)
+shape = SubResource("BoxShape3D_6f03u")

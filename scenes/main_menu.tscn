@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c8heoofatyhh0"]
+
+[ext_resource type="Script" uid="uid://ujgld4w3dtwe" path="res://scripts/main_menu.gd" id="1_l6cm7"]
+[ext_resource type="Texture2D" uid="uid://oymkccrknu2o" path="res://Golden Jungle Temple Entrance.png" id="2_ekxnf"]
+
+[node name="MainMenu" type="Control" unique_id=469826606]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l6cm7")
+game_scene = "uid://du7dhhdsrlw5r"
+game_title = "Mystical Run"
+background_picture = ExtResource("2_ekxnf")
